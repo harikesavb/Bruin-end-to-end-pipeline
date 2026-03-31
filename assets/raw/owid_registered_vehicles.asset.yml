@@ -1,0 +1,61 @@
+name: raw.owid_registered_vehicles
+type: pg.seed
+
+depends:
+  - ops.bootstrap_schemas
+  - raw.country_reference
+
+description: >
+  Our World in Data registered vehicles per 1,000 people observations used as a motorization
+  and congestion anchor.
+
+tags:
+  - layer:raw
+  - source:owid
+  - domain:transport
+
+columns:
+  - name: country_name
+    type: varchar
+    description: "Country or area name as provided by Our World in Data."
+    checks:
+      - name: not_null
+  - name: country_code
+    type: varchar
+    primary_key: true
+    description: "ISO3 country code."
+    checks:
+      - name: not_null
+  - name: year
+    type: integer
+    primary_key: true
+    description: "Observation year."
+    checks:
+      - name: not_null
+      - name: positive
+  - name: registered_vehicles_per_1000
+    type: numeric
+    description: "Registered vehicles per 1,000 people."
+    checks:
+      - name: positive
+
+custom_checks:
+  - name: registered vehicles year range is valid
+    value: 0
+    query: |
+      SELECT CASE WHEN MIN(year) >= 2007 AND MAX(year) <= 2017 THEN 0 ELSE 1 END
+      FROM raw.owid_registered_vehicles
+  - name: no duplicate country year rows in vehicles
+    value: 0
+    query: |
+      SELECT COUNT(*)
+      FROM (
+        SELECT country_code, year
+        FROM raw.owid_registered_vehicles
+        GROUP BY 1, 2
+        HAVING COUNT(*) > 1
+      ) duplicates
+
+parameters:
+  path: ../../seeds/raw/owid_registered_vehicles.csv
+

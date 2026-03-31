@@ -1,0 +1,13 @@
+name: dashboards.global_urbanization_map
+type: grafana
+
+description: "Grafana dashboard showing global urbanization levels and trends."
+
+depends:
+  - marts.urban_growth_trends
+
+tags:
+  - dashboard
+  - grafana
+  - urbanization
+

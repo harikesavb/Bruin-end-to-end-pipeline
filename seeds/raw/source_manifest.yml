@@ -1,0 +1,51 @@
+generated_at_utc: '2026-03-31T12:47:09.794161+00:00'
+outputs:
+  country_reference.csv:
+    rows: 240
+    description: Canonical country and area reference used to align the pipeline.
+  wb_urban_population.csv:
+    rows: 14075
+    indicator: SP.URB.TOTL
+    value_column: urban_population
+    description: World Bank urban population series.
+    source_url: https://api.worldbank.org/v2/en/indicator/SP.URB.TOTL?downloadformat=csv
+  wb_total_population.csv:
+    rows: 14075
+    indicator: SP.POP.TOTL
+    value_column: total_population
+    description: World Bank total population series.
+    source_url: https://api.worldbank.org/v2/en/indicator/SP.POP.TOTL?downloadformat=csv
+  wb_population_density.csv:
+    rows: 12320
+    indicator: EN.POP.DNST
+    value_column: population_density
+    description: World Bank population density series.
+    source_url: https://api.worldbank.org/v2/en/indicator/EN.POP.DNST?downloadformat=csv
+  wb_rail_lines.csv:
+    rows: 2139
+    indicator: IS.RRS.TOTL.KM
+    value_column: rail_lines_km
+    description: World Bank total rail lines series.
+    source_url: https://api.worldbank.org/v2/en/indicator/IS.RRS.TOTL.KM?downloadformat=csv
+  un_urbanization_rate.csv:
+    rows: 18249
+    description: United Nations urbanization rate, percentage of population in cities
+      and towns.
+    source_url: https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F02-Degree-of-Urbanization_percPop_by_category.xlsx
+    sheet: Cities and Towns
+  owid_registered_vehicles.csv:
+    rows: 161
+    source_url: https://ourworldindata.org/grapher/registered-vehicles-per-1000-people.csv?v=1&csvType=full&useColumnShortNames=false
+    description: Registered vehicles per 1,000 people from Our World in Data.
+  owid_rail_passenger_km.csv:
+    rows: 2137
+    source_url: https://ourworldindata.org/grapher/railways-passengers-carried-passenger-km.csv?v=1&csvType=full&useColumnShortNames=false
+    description: Rail passenger kilometers from Our World in Data.
+  owid_road_passenger_km.csv:
+    rows: 1538
+    source_url: https://ourworldindata.org/grapher/relative-share-of-passenger-kilometers-travelled-by-rail-and-road.csv?v=1&csvType=full&useColumnShortNames=false
+    description: Road passenger kilometers from Our World in Data.
+  owid_urban_land_area.csv:
+    rows: 15958
+    source_url: https://ourworldindata.org/grapher/urban-area-long-term.csv?v=1&csvType=full&useColumnShortNames=false
+    description: Built-up urban land area in square kilometers from Our World in Data.

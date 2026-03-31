@@ -1,0 +1,100 @@
+{
+  "uid": "transport-efficiency",
+  "title": "Transport Efficiency Rankings",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "1h",
+  "editable": true,
+  "time": {
+    "from": "1900-01-01T00:00:00Z",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "region",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "postgres-urban-pipeline"
+        },
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": "ALL_VALUES",
+        "query": "SELECT DISTINCT region_name __text, region_name __value FROM staging.country_reference ORDER BY 1",
+        "definition": "SELECT DISTINCT region_name __text, region_name __value FROM staging.country_reference ORDER BY 1",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "ALL_VALUES"
+        }
+      },
+      {
+        "name": "country_code",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "postgres-urban-pipeline"
+        },
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": "ALL_VALUES",
+        "query": "SELECT DISTINCT country_name __text, country_code __value FROM marts.transport_efficiency WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') ORDER BY 1",
+        "definition": "SELECT DISTINCT country_name __text, country_code __value FROM marts.transport_efficiency WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') ORDER BY 1",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "ALL_VALUES"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Latest Efficiency Ranking",
+      "type": "barchart",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-urban-pipeline"
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH filtered AS (SELECT * FROM marts.transport_efficiency WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') AND ('${country_code:raw}' = 'ALL_VALUES' OR '${country_code:raw}' LIKE '%__all' OR country_code = '${country_code:raw}') AND year BETWEEN CAST('${__from:date:YYYY}' AS integer) AND CAST('${__to:date:YYYY}' AS integer)) SELECT country_name, urban_efficiency_score, transport_capacity_index, efficiency_rank FROM filtered WHERE year = (SELECT MAX(year) FROM filtered) ORDER BY urban_efficiency_score DESC NULLS LAST LIMIT 25"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Efficiency Trend",
+      "type": "timeseries",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-urban-pipeline"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT make_date(year,1,1) AS time, country_name AS metric, urban_efficiency_score AS value FROM marts.transport_efficiency WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') AND ('${country_code:raw}' = 'ALL_VALUES' OR '${country_code:raw}' LIKE '%__all' OR country_code = '${country_code:raw}') AND year BETWEEN CAST('${__from:date:YYYY}' AS integer) AND CAST('${__to:date:YYYY}' AS integer) ORDER BY 1,2"
+        }
+      ]
+    }
+  ]
+}

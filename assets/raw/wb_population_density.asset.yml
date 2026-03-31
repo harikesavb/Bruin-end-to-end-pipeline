@@ -1,0 +1,70 @@
+name: raw.wb_population_density
+type: pg.seed
+
+depends:
+  - ops.bootstrap_schemas
+  - raw.country_reference
+
+description: >
+  World Bank population density observations used to estimate land area and density trends.
+
+tags:
+  - layer:raw
+  - source:world_bank
+  - domain:density
+
+columns:
+  - name: country_name
+    type: varchar
+    description: "Country or area name as provided by the World Bank."
+    checks:
+      - name: not_null
+  - name: country_code
+    type: varchar
+    primary_key: true
+    description: "ISO3 country code."
+    checks:
+      - name: not_null
+  - name: indicator_name
+    type: varchar
+    description: "Indicator label from the source system."
+    checks:
+      - name: not_null
+  - name: indicator_code
+    type: varchar
+    description: "World Bank indicator code."
+    checks:
+      - name: not_null
+  - name: year
+    type: integer
+    primary_key: true
+    description: "Observation year."
+    checks:
+      - name: not_null
+      - name: positive
+  - name: population_density
+    type: numeric
+    description: "Observed population density."
+    checks:
+      - name: positive
+
+custom_checks:
+  - name: population density year range is valid
+    value: 0
+    query: |
+      SELECT CASE WHEN MIN(year) >= 1961 AND MAX(year) <= 2024 THEN 0 ELSE 1 END
+      FROM raw.wb_population_density
+  - name: no duplicate country year rows in density
+    value: 0
+    query: |
+      SELECT COUNT(*)
+      FROM (
+        SELECT country_code, year
+        FROM raw.wb_population_density
+        GROUP BY 1, 2
+        HAVING COUNT(*) > 1
+      ) duplicates
+
+parameters:
+  path: ../../seeds/raw/wb_population_density.csv
+

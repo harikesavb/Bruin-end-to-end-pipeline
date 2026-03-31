@@ -1,0 +1,130 @@
+{
+  "uid": "urbanization-map",
+  "title": "Global Urbanization Map",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "1h",
+  "editable": true,
+  "time": {
+    "from": "1900-01-01T00:00:00Z",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "region",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "postgres-urban-pipeline"
+        },
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": "ALL_VALUES",
+        "query": "SELECT DISTINCT region_name __text, region_name __value FROM staging.country_reference ORDER BY 1",
+        "definition": "SELECT DISTINCT region_name __text, region_name __value FROM staging.country_reference ORDER BY 1",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "ALL_VALUES"
+        }
+      },
+      {
+        "name": "country_code",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "postgres-urban-pipeline"
+        },
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": "ALL_VALUES",
+        "query": "SELECT DISTINCT country_name __text, country_code __value FROM marts.urban_growth_trends WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') ORDER BY 1",
+        "definition": "SELECT DISTINCT country_name __text, country_code __value FROM marts.urban_growth_trends WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') ORDER BY 1",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "ALL_VALUES"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Latest Urbanization by Country",
+      "type": "geomap",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-urban-pipeline"
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH filtered AS (SELECT year, country_code, country_name, region_name, urbanization_rate_pct FROM marts.urban_growth_trends WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') AND ('${country_code:raw}' = 'ALL_VALUES' OR '${country_code:raw}' LIKE '%__all' OR country_code = '${country_code:raw}') AND year BETWEEN CAST('${__from:date:YYYY}' AS integer) AND CAST('${__to:date:YYYY}' AS integer)) SELECT country_code, country_name, urbanization_rate_pct FROM filtered WHERE year = (SELECT MAX(year) FROM filtered) ORDER BY urbanization_rate_pct DESC"
+        }
+      ],
+      "options": {
+        "view": {
+          "id": "fit",
+          "allLayers": true,
+          "lat": 20,
+          "lon": 0,
+          "zoom": 1
+        },
+        "controls": {
+          "showZoom": true,
+          "mouseWheelZoom": true,
+          "showAttribution": false
+        },
+        "tooltip": {
+          "mode": "details"
+        },
+        "layers": [
+          {
+            "type": "markers",
+            "name": "Urbanization",
+            "location": {
+              "mode": "lookup",
+              "lookup": "country"
+            },
+            "config": {
+              "showLegend": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "title": "Urbanization Trend Over Time",
+      "type": "timeseries",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-urban-pipeline"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 13
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT make_date(year,1,1) AS time, country_name AS metric, urbanization_rate_pct AS value FROM marts.urban_growth_trends WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') AND ('${country_code:raw}' = 'ALL_VALUES' OR '${country_code:raw}' LIKE '%__all' OR country_code = '${country_code:raw}') AND year BETWEEN CAST('${__from:date:YYYY}' AS integer) AND CAST('${__to:date:YYYY}' AS integer) ORDER BY 1,2"
+        }
+      ]
+    }
+  ]
+}

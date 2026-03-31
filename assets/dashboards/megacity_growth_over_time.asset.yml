@@ -1,0 +1,13 @@
+name: dashboards.megacity_growth_over_time
+type: grafana
+
+description: "Grafana dashboard tracking megacity-scale urban growth over time."
+
+depends:
+  - marts.megacity_expansion
+
+tags:
+  - dashboard
+  - grafana
+  - megacity
+

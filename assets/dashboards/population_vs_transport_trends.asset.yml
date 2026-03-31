@@ -1,0 +1,14 @@
+name: dashboards.population_vs_transport_trends
+type: grafana
+
+description: "Grafana dashboard comparing population growth and transport growth over time."
+
+depends:
+  - marts.mobility_vs_population
+  - marts.urban_growth_trends
+
+tags:
+  - dashboard
+  - grafana
+  - mobility
+

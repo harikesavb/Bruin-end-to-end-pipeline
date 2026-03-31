@@ -1,0 +1,103 @@
+{
+  "uid": "mobility-stress",
+  "title": "Mobility Stress Heatmap",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "1h",
+  "editable": true,
+  "time": {
+    "from": "1900-01-01T00:00:00Z",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "region",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "postgres-urban-pipeline"
+        },
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": "ALL_VALUES",
+        "query": "SELECT DISTINCT region_name __text, region_name __value FROM staging.country_reference ORDER BY 1",
+        "definition": "SELECT DISTINCT region_name __text, region_name __value FROM staging.country_reference ORDER BY 1",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "ALL_VALUES"
+        }
+      },
+      {
+        "name": "country_code",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "postgres-urban-pipeline"
+        },
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": "ALL_VALUES",
+        "query": "SELECT DISTINCT country_name __text, country_code __value FROM marts.mobility_vs_population WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') ORDER BY 1",
+        "definition": "SELECT DISTINCT country_name __text, country_code __value FROM marts.mobility_vs_population WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') ORDER BY 1",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "ALL_VALUES"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Latest Mobility Stress Matrix",
+      "type": "table",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-urban-pipeline"
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH filtered AS (SELECT m.year, m.country_name, m.region_name, m.mobility_stress_index, m.population_infrastructure_gap_pct, m.imbalance_category, s.urban_sprawl_index, s.sprawl_risk_category FROM marts.mobility_vs_population m JOIN marts.urban_sprawl_index s ON m.country_code = s.country_code AND m.year = s.year WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR m.region_name = '${region:raw}') AND ('${country_code:raw}' = 'ALL_VALUES' OR '${country_code:raw}' LIKE '%__all' OR m.country_code = '${country_code:raw}') AND m.year BETWEEN CAST('${__from:date:YYYY}' AS integer) AND CAST('${__to:date:YYYY}' AS integer)) SELECT year, country_name, mobility_stress_index, population_infrastructure_gap_pct, urban_sprawl_index, imbalance_category, sprawl_risk_category FROM filtered WHERE year = (SELECT MAX(year) FROM filtered) ORDER BY mobility_stress_index DESC NULLS LAST"
+        }
+      ],
+      "options": {
+        "showHeader": true
+      }
+    },
+    {
+      "id": 2,
+      "title": "Stress and Sprawl Over Time",
+      "type": "timeseries",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-urban-pipeline"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT make_date(m.year,1,1) AS time, 'mobility_stress_index' AS metric, m.mobility_stress_index AS value FROM marts.mobility_vs_population m WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR m.region_name = '${region:raw}') AND ('${country_code:raw}' = 'ALL_VALUES' OR '${country_code:raw}' LIKE '%__all' OR m.country_code = '${country_code:raw}') AND m.year BETWEEN CAST('${__from:date:YYYY}' AS integer) AND CAST('${__to:date:YYYY}' AS integer) UNION ALL SELECT make_date(s.year,1,1) AS time, 'urban_sprawl_index' AS metric, s.urban_sprawl_index AS value FROM marts.urban_sprawl_index s WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR s.region_name = '${region:raw}') AND ('${country_code:raw}' = 'ALL_VALUES' OR '${country_code:raw}' LIKE '%__all' OR s.country_code = '${country_code:raw}') AND s.year BETWEEN CAST('${__from:date:YYYY}' AS integer) AND CAST('${__to:date:YYYY}' AS integer) ORDER BY 1"
+        }
+      ]
+    }
+  ]
+}

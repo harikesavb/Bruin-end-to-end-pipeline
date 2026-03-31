@@ -1,0 +1,59 @@
+name: raw.country_reference
+type: pg.seed
+
+depends:
+  - ops.bootstrap_schemas
+
+description: >
+  Canonical country and territory reference used to standardize joins across World Bank,
+  United Nations, and Our World in Data inputs.
+
+tags:
+  - layer:raw
+  - dimension
+
+columns:
+  - name: country_code
+    type: varchar
+    primary_key: true
+    description: "ISO3 country or area code."
+    checks:
+      - name: not_null
+      - name: unique
+  - name: country_name
+    type: varchar
+    description: "Canonical country or area name."
+    checks:
+      - name: not_null
+  - name: region_name
+    type: varchar
+    description: "High-level region assigned to the country or area."
+    checks:
+      - name: not_null
+  - name: income_group
+    type: varchar
+    description: "World Bank income group where available."
+    checks:
+      - name: not_null
+  - name: source_system
+    type: varchar
+    description: "Source system that supplied the reference row."
+    checks:
+      - name: not_null
+
+custom_checks:
+  - name: country reference has at least 200 entities
+    value: 0
+    query: |
+      SELECT CASE WHEN COUNT(*) >= 200 THEN 0 ELSE 1 END
+      FROM raw.country_reference
+  - name: no blank country names
+    value: 0
+    query: |
+      SELECT COUNT(*)
+      FROM raw.country_reference
+      WHERE TRIM(country_name) = ''
+
+parameters:
+  path: ../../seeds/raw/country_reference.csv
+

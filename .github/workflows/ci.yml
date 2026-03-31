@@ -1,0 +1,70 @@
+name: urban-pipeline-ci
+
+on:
+  push:
+  schedule:
+    - cron: "0 6 1 * *"
+
+jobs:
+  validate-and-run:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: urban_pipeline
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d urban_pipeline"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    defaults:
+      run:
+        working-directory: urban-pipeline
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Bruin CLI
+        run: |
+          curl -LsSf https://getbruin.com/install/cli | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Prepare local Bruin configuration
+        run: cp .bruin.yml.example .bruin.yml
+
+      - name: Refresh seed snapshot
+        run: python scripts/generate_seeds.py
+
+      - name: Validate Bruin pipeline
+        run: bruin validate .
+
+      - name: Run full-refresh pipeline
+        run: bruin run . --start-date 1900-01-01 --end-date 2026-12-31 --full-refresh --workers 8 --force
+
+      - name: Validate lineage for marts and dashboards
+        run: |
+          bruin lineage assets/marts/urban_growth_trends.sql --full
+          bruin lineage assets/marts/transport_efficiency.sql --full
+          bruin lineage assets/marts/mobility_vs_population.sql --full
+          bruin lineage assets/marts/megacity_expansion.sql --full
+          bruin lineage assets/marts/urban_sprawl_index.sql --full
+          bruin lineage assets/dashboards/global_urbanization_map.asset.yml --full
+

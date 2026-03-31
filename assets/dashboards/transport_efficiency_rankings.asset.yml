@@ -1,0 +1,13 @@
+name: dashboards.transport_efficiency_rankings
+type: grafana
+
+description: "Grafana dashboard ranking countries by transport efficiency."
+
+depends:
+  - marts.transport_efficiency
+
+tags:
+  - dashboard
+  - grafana
+  - efficiency
+

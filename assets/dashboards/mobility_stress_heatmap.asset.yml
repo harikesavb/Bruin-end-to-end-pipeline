@@ -1,0 +1,14 @@
+name: dashboards.mobility_stress_heatmap
+type: grafana
+
+description: "Grafana dashboard surfacing mobility stress and sprawl risk across countries."
+
+depends:
+  - marts.mobility_vs_population
+  - marts.urban_sprawl_index
+
+tags:
+  - dashboard
+  - grafana
+  - stress
+

@@ -1,0 +1,60 @@
+name: raw.owid_rail_passenger_km
+type: pg.seed
+
+depends:
+  - ops.bootstrap_schemas
+  - raw.country_reference
+
+description: >
+  Our World in Data rail passenger-kilometer observations used as the public transport usage anchor.
+
+tags:
+  - layer:raw
+  - source:owid
+  - domain:transport
+
+columns:
+  - name: country_name
+    type: varchar
+    description: "Country or area name as provided by Our World in Data."
+    checks:
+      - name: not_null
+  - name: country_code
+    type: varchar
+    primary_key: true
+    description: "ISO3 country code."
+    checks:
+      - name: not_null
+  - name: year
+    type: integer
+    primary_key: true
+    description: "Observation year."
+    checks:
+      - name: not_null
+      - name: positive
+  - name: rail_passenger_km
+    type: numeric
+    description: "Passenger-kilometers travelled by rail."
+    checks:
+      - name: non_negative
+
+custom_checks:
+  - name: rail passenger year range is valid
+    value: 0
+    query: |
+      SELECT CASE WHEN MIN(year) >= 1995 AND MAX(year) <= 2021 THEN 0 ELSE 1 END
+      FROM raw.owid_rail_passenger_km
+  - name: no duplicate country year rows in rail passenger data
+    value: 0
+    query: |
+      SELECT COUNT(*)
+      FROM (
+        SELECT country_code, year
+        FROM raw.owid_rail_passenger_km
+        GROUP BY 1, 2
+        HAVING COUNT(*) > 1
+      ) duplicates
+
+parameters:
+  path: ../../seeds/raw/owid_rail_passenger_km.csv
+

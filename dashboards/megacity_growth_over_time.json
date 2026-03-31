@@ -1,0 +1,103 @@
+{
+  "uid": "megacity-growth",
+  "title": "Megacity Growth Over Time",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "1h",
+  "editable": true,
+  "time": {
+    "from": "1900-01-01T00:00:00Z",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "region",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "postgres-urban-pipeline"
+        },
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": "ALL_VALUES",
+        "query": "SELECT DISTINCT region_name __text, region_name __value FROM staging.country_reference ORDER BY 1",
+        "definition": "SELECT DISTINCT region_name __text, region_name __value FROM staging.country_reference ORDER BY 1",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "ALL_VALUES"
+        }
+      },
+      {
+        "name": "country_code",
+        "type": "query",
+        "datasource": {
+          "type": "postgres",
+          "uid": "postgres-urban-pipeline"
+        },
+        "refresh": 1,
+        "includeAll": true,
+        "allValue": "ALL_VALUES",
+        "query": "SELECT DISTINCT country_name __text, country_code __value FROM marts.megacity_expansion WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') ORDER BY 1",
+        "definition": "SELECT DISTINCT country_name __text, country_code __value FROM marts.megacity_expansion WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') ORDER BY 1",
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "ALL_VALUES"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Megacity Urban Population Trajectory",
+      "type": "timeseries",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-urban-pipeline"
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT make_date(year,1,1) AS time, country_name AS metric, urban_population AS value FROM marts.megacity_expansion WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') AND ('${country_code:raw}' = 'ALL_VALUES' OR '${country_code:raw}' LIKE '%__all' OR country_code = '${country_code:raw}') AND year BETWEEN CAST('${__from:date:YYYY}' AS integer) AND CAST('${__to:date:YYYY}' AS integer) ORDER BY 1,2"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Latest Megacity Expansion Stage",
+      "type": "table",
+      "datasource": {
+        "type": "postgres",
+        "uid": "postgres-urban-pipeline"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 11
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH filtered AS (SELECT * FROM marts.megacity_expansion WHERE ('${region:raw}' = 'ALL_VALUES' OR '${region:raw}' LIKE '%__all' OR region_name = '${region:raw}') AND ('${country_code:raw}' = 'ALL_VALUES' OR '${country_code:raw}' LIKE '%__all' OR country_code = '${country_code:raw}') AND year BETWEEN CAST('${__from:date:YYYY}' AS integer) AND CAST('${__to:date:YYYY}' AS integer)) SELECT year, country_name, urban_population, urban_land_area_sq_km, urban_land_growth_rate_pct, urban_efficiency_score, megacity_threshold_crossed_year, megacity_expansion_stage FROM filtered WHERE year = (SELECT MAX(year) FROM filtered) ORDER BY urban_population DESC"
+        }
+      ],
+      "options": {
+        "showHeader": true
+      }
+    }
+  ]
+}

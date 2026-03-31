@@ -1,0 +1,241 @@
+country_code,country_name,region_name,income_group,source_system
+ABW,Aruba,Latin America & Caribbean,High income,world_bank
+AFG,Afghanistan,Middle East & North Africa,Low income,world_bank
+AGO,Angola,Sub-Saharan Africa,Lower middle income,world_bank
+AIA,Anguilla,Unknown,Unknown,un
+ALB,Albania,Europe & Central Asia,Upper middle income,world_bank
+AND,Andorra,Europe & Central Asia,High income,world_bank
+ANT,Netherlands Antilles,Unknown,Unknown,owid_urban_land_area
+ARE,United Arab Emirates,Middle East & North Africa,High income,world_bank
+ARG,Argentina,Latin America & Caribbean,Upper middle income,world_bank
+ARM,Armenia,Europe & Central Asia,Upper middle income,world_bank
+ASM,American Samoa,East Asia & Pacific,High income,world_bank
+ATG,Antigua and Barbuda,Latin America & Caribbean,High income,world_bank
+AUS,Australia,East Asia & Pacific,High income,world_bank
+AUT,Austria,Europe & Central Asia,High income,world_bank
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,world_bank
+BDI,Burundi,Sub-Saharan Africa,Low income,world_bank
+BEL,Belgium,Europe & Central Asia,High income,world_bank
+BEN,Benin,Sub-Saharan Africa,Lower middle income,world_bank
+BES,"Bonaire, Sint Eustatius and Saba",Unknown,Unknown,un
+BFA,Burkina Faso,Sub-Saharan Africa,Low income,world_bank
+BGD,Bangladesh,South Asia,Lower middle income,world_bank
+BGR,Bulgaria,Europe & Central Asia,High income,world_bank
+BHR,Bahrain,Middle East & North Africa,High income,world_bank
+BHS,"Bahamas, The",Latin America & Caribbean,High income,world_bank
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Upper middle income,world_bank
+BLM,Saint Barthélemy,Unknown,Unknown,un
+BLR,Belarus,Europe & Central Asia,Upper middle income,world_bank
+BLZ,Belize,Latin America & Caribbean,Upper middle income,world_bank
+BMU,Bermuda,North America,High income,world_bank
+BOL,Bolivia,Latin America & Caribbean,Lower middle income,world_bank
+BRA,Brazil,Latin America & Caribbean,Upper middle income,world_bank
+BRB,Barbados,Latin America & Caribbean,High income,world_bank
+BRN,Brunei Darussalam,East Asia & Pacific,High income,world_bank
+BTN,Bhutan,South Asia,Lower middle income,world_bank
+BWA,Botswana,Sub-Saharan Africa,Upper middle income,world_bank
+CAF,Central African Republic,Sub-Saharan Africa,Low income,world_bank
+CAN,Canada,North America,High income,world_bank
+CHE,Switzerland,Europe & Central Asia,High income,world_bank
+CHI,Channel Islands,Europe & Central Asia,High income,world_bank
+CHL,Chile,Latin America & Caribbean,High income,world_bank
+CHN,China,East Asia & Pacific,Upper middle income,world_bank
+CIV,Côte d'Ivoire,Sub-Saharan Africa,Lower middle income,world_bank
+CMR,Cameroon,Sub-Saharan Africa,Lower middle income,world_bank
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa,Low income,world_bank
+COG,"Congo, Rep.",Sub-Saharan Africa,Lower middle income,world_bank
+COK,Cook Islands,Unknown,Unknown,un
+COL,Colombia,Latin America & Caribbean,Upper middle income,world_bank
+COM,Comoros,Sub-Saharan Africa,Lower middle income,world_bank
+CPV,Cabo Verde,Sub-Saharan Africa,Upper middle income,world_bank
+CRI,Costa Rica,Latin America & Caribbean,High income,world_bank
+CUB,Cuba,Latin America & Caribbean,Upper middle income,world_bank
+CUW,Curaçao,Latin America & Caribbean,High income,world_bank
+CYM,Cayman Islands,Latin America & Caribbean,High income,world_bank
+CYP,Cyprus,Europe & Central Asia,High income,world_bank
+CZE,Czechia,Europe & Central Asia,High income,world_bank
+DEU,Germany,Europe & Central Asia,High income,world_bank
+DJI,Djibouti,Middle East & North Africa,Lower middle income,world_bank
+DMA,Dominica,Latin America & Caribbean,Upper middle income,world_bank
+DNK,Denmark,Europe & Central Asia,High income,world_bank
+DOM,Dominican Republic,Latin America & Caribbean,Upper middle income,world_bank
+DZA,Algeria,Middle East & North Africa,Upper middle income,world_bank
+ECU,Ecuador,Latin America & Caribbean,Upper middle income,world_bank
+EGY,"Egypt, Arab Rep.",Middle East & North Africa,Lower middle income,world_bank
+ERI,Eritrea,Sub-Saharan Africa,Low income,world_bank
+ESH,Western Sahara,Unknown,Unknown,un
+ESP,Spain,Europe & Central Asia,High income,world_bank
+EST,Estonia,Europe & Central Asia,High income,world_bank
+ETH,Ethiopia,Sub-Saharan Africa,Unknown,world_bank
+FIN,Finland,Europe & Central Asia,High income,world_bank
+FJI,Fiji,East Asia & Pacific,Upper middle income,world_bank
+FLK,Falkland Islands (Malvinas),Unknown,Unknown,un
+FRA,France,Europe & Central Asia,High income,world_bank
+FRO,Faroe Islands,Europe & Central Asia,High income,world_bank
+FSM,"Micronesia, Fed. Sts.",East Asia & Pacific,Lower middle income,world_bank
+GAB,Gabon,Sub-Saharan Africa,Upper middle income,world_bank
+GBR,United Kingdom,Europe & Central Asia,High income,world_bank
+GEO,Georgia,Europe & Central Asia,Upper middle income,world_bank
+GGY,Guernsey,Unknown,Unknown,un
+GHA,Ghana,Sub-Saharan Africa,Lower middle income,world_bank
+GIB,Gibraltar,Europe & Central Asia,High income,world_bank
+GIN,Guinea,Sub-Saharan Africa,Lower middle income,world_bank
+GLP,Guadeloupe,Unknown,Unknown,un
+GMB,"Gambia, The",Sub-Saharan Africa,Low income,world_bank
+GNB,Guinea-Bissau,Sub-Saharan Africa,Low income,world_bank
+GNQ,Equatorial Guinea,Sub-Saharan Africa,Upper middle income,world_bank
+GRC,Greece,Europe & Central Asia,High income,world_bank
+GRD,Grenada,Latin America & Caribbean,Upper middle income,world_bank
+GRL,Greenland,Europe & Central Asia,High income,world_bank
+GTM,Guatemala,Latin America & Caribbean,Upper middle income,world_bank
+GUF,French Guiana,Unknown,Unknown,un
+GUM,Guam,East Asia & Pacific,High income,world_bank
+GUY,Guyana,Latin America & Caribbean,High income,world_bank
+HKG,"Hong Kong SAR, China",East Asia & Pacific,High income,world_bank
+HND,Honduras,Latin America & Caribbean,Lower middle income,world_bank
+HRV,Croatia,Europe & Central Asia,High income,world_bank
+HTI,Haiti,Latin America & Caribbean,Lower middle income,world_bank
+HUN,Hungary,Europe & Central Asia,High income,world_bank
+IDN,Indonesia,East Asia & Pacific,Upper middle income,world_bank
+IMN,Isle of Man,Europe & Central Asia,High income,world_bank
+IND,India,South Asia,Lower middle income,world_bank
+IRL,Ireland,Europe & Central Asia,High income,world_bank
+IRN,"Iran, Islamic Rep.",Middle East & North Africa,Upper middle income,world_bank
+IRQ,Iraq,Middle East & North Africa,Upper middle income,world_bank
+ISL,Iceland,Europe & Central Asia,High income,world_bank
+ISR,Israel,Middle East & North Africa,High income,world_bank
+ITA,Italy,Europe & Central Asia,High income,world_bank
+JAM,Jamaica,Latin America & Caribbean,Upper middle income,world_bank
+JEY,Jersey,Unknown,Unknown,un
+JOR,Jordan,Middle East & North Africa,Lower middle income,world_bank
+JPN,Japan,East Asia & Pacific,High income,world_bank
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,world_bank
+KEN,Kenya,Sub-Saharan Africa,Lower middle income,world_bank
+KGZ,Kyrgyz Republic,Europe & Central Asia,Lower middle income,world_bank
+KHM,Cambodia,East Asia & Pacific,Lower middle income,world_bank
+KIR,Kiribati,East Asia & Pacific,Lower middle income,world_bank
+KNA,St. Kitts and Nevis,Latin America & Caribbean,High income,world_bank
+KOR,"Korea, Rep.",East Asia & Pacific,High income,world_bank
+KWT,Kuwait,Middle East & North Africa,High income,world_bank
+LAO,Lao PDR,East Asia & Pacific,Lower middle income,world_bank
+LBN,Lebanon,Middle East & North Africa,Lower middle income,world_bank
+LBR,Liberia,Sub-Saharan Africa,Low income,world_bank
+LBY,Libya,Middle East & North Africa,Upper middle income,world_bank
+LCA,St. Lucia,Latin America & Caribbean,Upper middle income,world_bank
+LIE,Liechtenstein,Europe & Central Asia,High income,world_bank
+LKA,Sri Lanka,South Asia,Lower middle income,world_bank
+LSO,Lesotho,Sub-Saharan Africa,Lower middle income,world_bank
+LTU,Lithuania,Europe & Central Asia,High income,world_bank
+LUX,Luxembourg,Europe & Central Asia,High income,world_bank
+LVA,Latvia,Europe & Central Asia,High income,world_bank
+MAC,"Macao SAR, China",East Asia & Pacific,High income,world_bank
+MAF,St. Martin (French part),Latin America & Caribbean,High income,world_bank
+MAR,Morocco,Middle East & North Africa,Lower middle income,world_bank
+MCO,Monaco,Europe & Central Asia,High income,world_bank
+MDA,Moldova,Europe & Central Asia,Upper middle income,world_bank
+MDG,Madagascar,Sub-Saharan Africa,Low income,world_bank
+MDV,Maldives,South Asia,Upper middle income,world_bank
+MEX,Mexico,Latin America & Caribbean,Upper middle income,world_bank
+MHL,Marshall Islands,East Asia & Pacific,Upper middle income,world_bank
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,world_bank
+MLI,Mali,Sub-Saharan Africa,Low income,world_bank
+MLT,Malta,Middle East & North Africa,High income,world_bank
+MMR,Myanmar,East Asia & Pacific,Lower middle income,world_bank
+MNE,Montenegro,Europe & Central Asia,Upper middle income,world_bank
+MNG,Mongolia,East Asia & Pacific,Upper middle income,world_bank
+MNP,Northern Mariana Islands,East Asia & Pacific,High income,world_bank
+MOZ,Mozambique,Sub-Saharan Africa,Low income,world_bank
+MRT,Mauritania,Sub-Saharan Africa,Lower middle income,world_bank
+MSR,Montserrat,Unknown,Unknown,un
+MTQ,Martinique,Unknown,Unknown,un
+MUS,Mauritius,Sub-Saharan Africa,Upper middle income,world_bank
+MWI,Malawi,Sub-Saharan Africa,Low income,world_bank
+MYS,Malaysia,East Asia & Pacific,Upper middle income,world_bank
+MYT,Mayotte,Unknown,Unknown,un
+NAM,Namibia,Sub-Saharan Africa,Lower middle income,world_bank
+NCL,New Caledonia,East Asia & Pacific,High income,world_bank
+NER,Niger,Sub-Saharan Africa,Low income,world_bank
+NGA,Nigeria,Sub-Saharan Africa,Lower middle income,world_bank
+NIC,Nicaragua,Latin America & Caribbean,Lower middle income,world_bank
+NIU,Niue,Unknown,Unknown,un
+NLD,Netherlands,Europe & Central Asia,High income,world_bank
+NOR,Norway,Europe & Central Asia,High income,world_bank
+NPL,Nepal,South Asia,Lower middle income,world_bank
+NRU,Nauru,East Asia & Pacific,High income,world_bank
+NZL,New Zealand,East Asia & Pacific,High income,world_bank
+OMN,Oman,Middle East & North Africa,High income,world_bank
+PAK,Pakistan,Middle East & North Africa,Lower middle income,world_bank
+PAN,Panama,Latin America & Caribbean,High income,world_bank
+PER,Peru,Latin America & Caribbean,Upper middle income,world_bank
+PHL,Philippines,East Asia & Pacific,Lower middle income,world_bank
+PLW,Palau,East Asia & Pacific,High income,world_bank
+PNG,Papua New Guinea,East Asia & Pacific,Lower middle income,world_bank
+POL,Poland,Europe & Central Asia,High income,world_bank
+PRI,Puerto Rico (US),Latin America & Caribbean,High income,world_bank
+PRK,"Korea, Dem. People's Rep.",East Asia & Pacific,Low income,world_bank
+PRT,Portugal,Europe & Central Asia,High income,world_bank
+PRY,Paraguay,Latin America & Caribbean,Upper middle income,world_bank
+PSE,West Bank and Gaza,Middle East & North Africa,Lower middle income,world_bank
+PYF,French Polynesia,East Asia & Pacific,High income,world_bank
+QAT,Qatar,Middle East & North Africa,High income,world_bank
+REU,Réunion,Unknown,Unknown,un
+ROU,Romania,Europe & Central Asia,High income,world_bank
+RUS,Russian Federation,Europe & Central Asia,High income,world_bank
+RWA,Rwanda,Sub-Saharan Africa,Low income,world_bank
+SAU,Saudi Arabia,Middle East & North Africa,High income,world_bank
+SDN,Sudan,Sub-Saharan Africa,Low income,world_bank
+SEN,Senegal,Sub-Saharan Africa,Lower middle income,world_bank
+SGP,Singapore,East Asia & Pacific,High income,world_bank
+SHN,Saint Helena,Unknown,Unknown,un
+SJM,Svalbard and Jan Mayen,Unknown,Unknown,owid_urban_land_area
+SLB,Solomon Islands,East Asia & Pacific,Lower middle income,world_bank
+SLE,Sierra Leone,Sub-Saharan Africa,Low income,world_bank
+SLV,El Salvador,Latin America & Caribbean,Upper middle income,world_bank
+SMR,San Marino,Europe & Central Asia,High income,world_bank
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa,Low income,world_bank
+SPM,Saint Pierre and Miquelon,Unknown,Unknown,un
+SRB,Serbia,Europe & Central Asia,Upper middle income,world_bank
+SSD,South Sudan,Sub-Saharan Africa,Low income,world_bank
+STP,São Tomé and Principe,Sub-Saharan Africa,Lower middle income,world_bank
+SUR,Suriname,Latin America & Caribbean,Upper middle income,world_bank
+SVK,Slovak Republic,Europe & Central Asia,High income,world_bank
+SVN,Slovenia,Europe & Central Asia,High income,world_bank
+SWE,Sweden,Europe & Central Asia,High income,world_bank
+SWZ,Eswatini,Sub-Saharan Africa,Lower middle income,world_bank
+SXM,Sint Maarten (Dutch part),Latin America & Caribbean,High income,world_bank
+SYC,Seychelles,Sub-Saharan Africa,High income,world_bank
+SYR,Syrian Arab Republic,Middle East & North Africa,Low income,world_bank
+TCA,Turks and Caicos Islands,Latin America & Caribbean,High income,world_bank
+TCD,Chad,Sub-Saharan Africa,Low income,world_bank
+TGO,Togo,Sub-Saharan Africa,Low income,world_bank
+THA,Thailand,East Asia & Pacific,Upper middle income,world_bank
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,world_bank
+TKL,Tokelau,Unknown,Unknown,un
+TKM,Turkmenistan,Europe & Central Asia,Upper middle income,world_bank
+TLS,Timor-Leste,East Asia & Pacific,Lower middle income,world_bank
+TON,Tonga,East Asia & Pacific,Upper middle income,world_bank
+TTO,Trinidad and Tobago,Latin America & Caribbean,High income,world_bank
+TUN,Tunisia,Middle East & North Africa,Lower middle income,world_bank
+TUR,Türkiye,Europe & Central Asia,Upper middle income,world_bank
+TUV,Tuvalu,East Asia & Pacific,Upper middle income,world_bank
+TWN,"China, Taiwan Province of China",Unknown,Unknown,un
+TZA,Tanzania,Sub-Saharan Africa,Lower middle income,world_bank
+UGA,Uganda,Sub-Saharan Africa,Low income,world_bank
+UKR,Ukraine,Europe & Central Asia,Upper middle income,world_bank
+URY,Uruguay,Latin America & Caribbean,High income,world_bank
+USA,United States,North America,High income,world_bank
+UZB,Uzbekistan,Europe & Central Asia,Lower middle income,world_bank
+VAT,Holy See,Unknown,Unknown,un
+VCT,St. Vincent and the Grenadines,Latin America & Caribbean,Upper middle income,world_bank
+VEN,"Venezuela, RB",Latin America & Caribbean,Unknown,world_bank
+VGB,British Virgin Islands,Latin America & Caribbean,High income,world_bank
+VIR,Virgin Islands (US),Latin America & Caribbean,High income,world_bank
+VNM,Viet Nam,East Asia & Pacific,Lower middle income,world_bank
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,world_bank
+WLF,Wallis and Futuna Islands,Unknown,Unknown,un
+WSM,Samoa,East Asia & Pacific,Upper middle income,world_bank
+XKX,Kosovo,Europe & Central Asia,Upper middle income,world_bank
+YEM,"Yemen, Rep.",Middle East & North Africa,Low income,world_bank
+ZAF,South Africa,Sub-Saharan Africa,Upper middle income,world_bank
+ZMB,Zambia,Sub-Saharan Africa,Lower middle income,world_bank
+ZWE,Zimbabwe,Sub-Saharan Africa,Lower middle income,world_bank

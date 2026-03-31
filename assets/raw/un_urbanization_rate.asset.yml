@@ -1,0 +1,75 @@
+name: raw.un_urbanization_rate
+type: pg.seed
+
+depends:
+  - ops.bootstrap_schemas
+  - raw.country_reference
+
+description: >
+  United Nations degree-of-urbanization series representing the share of population living
+  in cities and towns by country and year.
+
+tags:
+  - layer:raw
+  - source:un
+  - domain:urbanization
+
+columns:
+  - name: country_name
+    type: varchar
+    description: "Country or area name as provided by the United Nations."
+    checks:
+      - name: not_null
+  - name: country_code
+    type: varchar
+    primary_key: true
+    description: "ISO3 country code."
+    checks:
+      - name: not_null
+  - name: country_code_alpha2
+    type: varchar
+    description: "ISO2 country code."
+  - name: location_type
+    type: varchar
+    description: "Location granularity from the UN workbook."
+    checks:
+      - name: not_null
+  - name: year
+    type: integer
+    primary_key: true
+    description: "Observation year."
+    checks:
+      - name: not_null
+      - name: positive
+  - name: urbanization_rate_pct
+    type: numeric
+    description: "Urbanization rate expressed as a percentage."
+    checks:
+      - name: non_negative
+
+custom_checks:
+  - name: urbanization year range is valid
+    value: 0
+    query: |
+      SELECT CASE WHEN MIN(year) >= 1950 AND MAX(year) <= 2026 THEN 0 ELSE 1 END
+      FROM raw.un_urbanization_rate
+  - name: urbanization rate stays within bounds
+    value: 0
+    query: |
+      SELECT COUNT(*)
+      FROM raw.un_urbanization_rate
+      WHERE urbanization_rate_pct < 0 OR urbanization_rate_pct > 100
+  - name: no duplicate country year rows in urbanization
+    value: 0
+    query: |
+      SELECT COUNT(*)
+      FROM (
+        SELECT country_code, year
+        FROM raw.un_urbanization_rate
+        GROUP BY 1, 2
+        HAVING COUNT(*) > 1
+      ) duplicates
+
+parameters:
+  path: ../../seeds/raw/un_urbanization_rate.csv
+

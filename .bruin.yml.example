@@ -1,0 +1,22 @@
+default_environment: default
+
+environments:
+  default:
+    connections:
+      postgres:
+        - name: "postgres-default"
+          host: "localhost"
+          port: 5432
+          database: "urban_pipeline"
+          username: "postgres"
+          password: "postgres"
+          ssl_mode: "disable"
+      grafana:
+        - name: "grafana-default"
+          host: "localhost"
+          port: 3000
+          username: "admin"
+          password: "admin"
+          protocol: "http"
+          insecure_skip_verify: true
+
